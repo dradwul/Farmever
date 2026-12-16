@@ -30,6 +30,13 @@ remembers where you farm best, and stays out of the way.
 2. Make sure `Farmever.toc` sits directly inside that folder.
 3. Start the game, or type `/reload`, and enable **Farmever** in the AddOns list.
 
+### Testing in game
+
+1. Clone the repository straight into the AddOns folder:
+   `git clone <repo-url> "World of Warcraft\_forever_\Interface\AddOns\Farmever"`
+2. In game, turn on Lua error messages with `/console scriptErrors 1`.
+3. Go through [docs/TESTING.md](docs/TESTING.md). After a `git pull`, type `/reload` to load the changes. Changes to the TOC file need a game restart.
+
 ## Usage
 
 | Action | How |
