@@ -15,7 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The XP column title and XP tab are turquoise instead of gold.
-- The website has a game-style design: an item tooltip lists the features, and everything fits on one screen.
+- The website has a game-style design: an item tooltip lists the features, and everything fits on one screen. It
+  uses a clean system font and flat, modern buttons.
 
 ## [0.1.1] - 2026-12-17
 
