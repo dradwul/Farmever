@@ -3,7 +3,7 @@
 A small, discreet farming tracker for **World of Warcraft: Forever**. It shows gold and XP per session and per hour,
 remembers where you farm best, and stays out of the way.
 
-*Farmever = Farm + Forever.*
+*Farmever = Farm + Forever.* Website: <https://dradwul.github.io/Farmever/>
 
 ## Features
 

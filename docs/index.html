@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmever - gold and XP farming tracker for WoW Forever</title>
+<meta name="description" content="Farmever is a small, discreet World of Warcraft: Forever addon that tracks gold and XP per session and per hour, and remembers where you farm best.">
+<style>
+  :root {
+    --bg: #101114;
+    --panel: #17191e;
+    --line: #262932;
+    --text: #d9dbe0;
+    --muted: #8b8f99;
+    --gold: #ffd100;
+    --silver: #c7c7cf;
+    --copper: #eda55f;
+    --accent: #33ff99;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, kbd {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  h1 { margin: 0; font-size: 2.6rem; letter-spacing: -0.02em; color: var(--gold); }
+  .tagline { margin: 8px 0 20px; font-size: 1.15rem; color: var(--text); }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: var(--radius);
+    border: 1px solid var(--line); color: var(--text); font-weight: 600;
+  }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: #111; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+
+  /* Frame illustration (mirrors the in-game layout) */
+  .figure { text-align: center; }
+  .fe-frame {
+    display: inline-block; text-align: left;
+    background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(77, 77, 77, 0.6);
+    font: 13px/1 "Friz Quadrata", Georgia, serif; color: #fff;
+    font-variant-numeric: lining-nums;
+    text-shadow: 1px -1px 0 #000; padding-bottom: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  .fe-head { display: flex; align-items: center; height: 22px; padding: 0 4px 0 6px; gap: 6px; }
+  .fe-title { color: var(--gold); }
+  .fe-clock { color: #999; font-size: 11px; flex: 1; }
+  .fe-icon { width: 13px; height: 13px; border-radius: 3px; background: #3a3d44; border: 1px solid #555; }
+  .fe-sep { height: 1px; margin: 0 6px; background: rgba(255, 255, 255, 0.08); }
+  .fe-tabs { display: flex; gap: 2px; padding: 3px 6px 0; font-size: 11px; }
+  .fe-tabs span { padding: 3px 6px; color: #999; }
+  .fe-tabs .on { color: var(--gold); }
+  .fe-cols { display: flex; gap: 12px; padding: 4px 6px 0; }
+  .fe-col { width: 200px; }
+  .fe-col h4 { margin: 0; height: 17px; font-weight: normal; color: var(--gold); font-size: 13px; }
+  .fe-row { display: flex; justify-content: space-between; height: 17px; align-items: center; }
+  .fe-row .l { color: #b8b8b8; }
+  .g { color: var(--gold); } .s { color: var(--silver); } .c { color: var(--copper); }
+  .caption { margin-top: 10px; color: var(--muted); font-size: 0.8rem; }
+
+  /* Sections */
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0 0 18px; font-size: 1.5rem; }
+  h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--gold); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card p { margin: 0; color: var(--muted); }
+  ol, ul { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .figure { overflow-x: auto; }
+    h1 { font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Farmever</h1>
+      <p class="tagline">A small, discreet gold and XP farming tracker for World of Warcraft: Forever.</p>
+      <p class="meta">Version 0.1.1 &middot; Interface 16001 &middot; Free and open source</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/dradwul/Farmever/archive/refs/heads/main.zip">Download ZIP</a>
+        <a class="btn" href="https://github.com/dradwul/Farmever">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="figure" aria-label="Illustration of the Farmever frame">
+      <div class="fe-frame">
+        <div class="fe-head">
+          <span class="fe-title">Farmever</span>
+          <span class="fe-clock">1:12:40</span>
+          <span class="fe-icon" title="Reset"></span>
+          <span class="fe-icon" title="Settings"></span>
+          <span class="fe-icon" title="Collapse"></span>
+        </div>
+        <div class="fe-sep"></div>
+        <div class="fe-tabs"><span>Gold</span><span>XP</span><span class="on">Both</span></div>
+        <div class="fe-cols">
+          <div class="fe-col">
+            <h4>Gold</h4>
+            <div class="fe-row"><span class="l">Session</span><span>38<span class="g">g</span> 42<span class="s">s</span></span></div>
+            <div class="fe-row"><span class="l">Per hour</span><span>31<span class="g">g</span> 70<span class="s">s</span></span></div>
+            <div class="fe-row"><span class="l">Total</span><span>112<span class="g">g</span> 05<span class="s">s</span></span></div>
+            <div class="fe-row"><span class="l">Avg / hour</span><span>27<span class="g">g</span> 18<span class="s">s</span></span></div>
+            <div class="fe-row"><span class="l">Best zone</span><span>Western Plaguelands</span></div>
+            <div class="fe-row"><span class="l">Best / hour</span><span>34<span class="g">g</span> 90<span class="s">s</span></span></div>
+          </div>
+          <div class="fe-col">
+            <h4>XP</h4>
+            <div class="fe-row"><span class="l">Session</span><span>96.4k</span></div>
+            <div class="fe-row"><span class="l">Per hour</span><span>79.6k</span></div>
+            <div class="fe-row"><span class="l">Time to level</span><span>1h 07m</span></div>
+            <div class="fe-row"><span class="l">Total</span><span>254.1k</span></div>
+            <div class="fe-row"><span class="l">Best zone</span><span>Eastern Plaguelands</span></div>
+            <div class="fe-row"><span class="l">Best / hour</span><span>88.2k</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Illustration of the in-game frame (example values).</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Gold and XP per hour</h3>
+        <p>Session gold earned, net change, XP gained and time to level, with per-hour rates.</p>
+      </div>
+      <div class="card">
+        <h3>Best zone</h3>
+        <p>Remembers which zone gives you the best gold per hour and the best XP per hour.</p>
+      </div>
+      <div class="card">
+        <h3>Over-time history</h3>
+        <p>Totals and averages across sessions. You choose whether they reset at every login or keep adding up.</p>
+      </div>
+      <div class="card">
+        <h3>Compact and discreet</h3>
+        <p>A small movable frame that collapses to its header, with Gold, XP or both side by side.</p>
+      </div>
+      <div class="card">
+        <h3>XP hides at 60</h3>
+        <p>The XP column disappears automatically at max level and only gold is shown.</p>
+      </div>
+      <div class="card">
+        <h3>Light and safe</h3>
+        <p>Few events, no constant polling, no automation and no chat messages. It only reads your own character.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Installation</h2>
+    <ol>
+      <li>Download the ZIP above and extract it.</li>
+      <li>Rename the extracted folder <code>Farmever-main</code> to <code>Farmever</code>.</li>
+      <li>Move it to <code>World of Warcraft\_forever_\Interface\AddOns\</code>, so that <code>Farmever.toc</code> is directly inside <code>AddOns\Farmever\</code>.</li>
+      <li>Start the game and enable <strong>Farmever</strong> in the AddOns list.</li>
+    </ol>
+    <p class="note">With git you can clone straight into the AddOns folder instead:
+      <code>git clone https://github.com/dradwul/Farmever.git Farmever</code></p>
+  </section>
+
+  <section id="usage">
+    <h2>Usage</h2>
+    <table>
+      <tr><th>Action</th><th>How</th></tr>
+      <tr><td>Move the frame</td><td>Drag the header</td></tr>
+      <tr><td>Collapse or expand</td><td>The <kbd>-</kbd> / <kbd>+</kbd> button in the header</td></tr>
+      <tr><td>Settings</td><td>The gear button, or right-click the header</td></tr>
+      <tr><td>New session</td><td>Left-click the reset button</td></tr>
+      <tr><td>Reset session and history</td><td>Right-click the reset button</td></tr>
+      <tr><td>Show or hide</td><td><code>/farmever</code> or <code>/fmv</code>, or the addon button by the minimap</td></tr>
+    </table>
+    <p class="note">Other commands: <code>config</code>, <code>reset</code>, <code>resetall</code>, <code>lock</code>,
+      <code>unlock</code>, <code>resetpos</code>, <code>log</code> and <code>help</code>, for example <code>/fmv log</code>.</p>
+  </section>
+
+  <section id="settings">
+    <h2>Settings</h2>
+    <p>All settings are in a small dropdown, with no separate options window:</p>
+    <ul>
+      <li>Font and font size (built-in fonts, plus LibSharedMedia fonts if you have it installed)</li>
+      <li>Which lines are visible in each column</li>
+      <li>Background opacity</li>
+      <li>Reset history each session</li>
+      <li>Lock position</li>
+    </ul>
+  </section>
+
+  <section id="policy">
+    <h2>Safety and addon policy</h2>
+    <p>Farmever only reads and displays your own character's data:</p>
+    <ul>
+      <li>No dynamic code execution.</li>
+      <li>No secure frames and no automation.</li>
+      <li>No chat or addon messages.</li>
+      <li>No combat log access.</li>
+    </ul>
+    <p>It is free, open source and contains no ads, in line with Blizzard's UI Add-On Development Policy.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>
+    <a href="https://github.com/dradwul/Farmever/blob/main/CHANGELOG.md">Changelog</a> &middot;
+    <a href="https://github.com/dradwul/Farmever/blob/main/README.md">README</a> &middot;
+    <a href="https://github.com/dradwul/Farmever/issues">Report an issue</a>
+  </p>
+  <p>Farmever is a fan-made addon and is not affiliated with or endorsed by Blizzard Entertainment.
+    World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p>
+</footer>
+
+</body>
+</html>

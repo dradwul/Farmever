@@ -5,6 +5,12 @@ All notable changes to Farmever are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Project website for GitHub Pages (`docs/index.html`), served from the `docs` folder of `main`.
+
 ## [0.1.1] - 2026-12-17
 
 Fixes from a code review before the first in-game test.
