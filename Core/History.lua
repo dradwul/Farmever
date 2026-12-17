@@ -40,6 +40,15 @@ function History:OnInitialize()
             SanitizeZones(tracker.zones)
         end
     end
+    -- Keep only well-formed log entries (rebuilt in order, no holes).
+    local log = {}
+    for _, entry in ipairs(data.log) do
+        if type(entry) == "table" and type(entry.start) == "number"
+            and type(entry.duration) == "number" and type(entry.amounts) == "table" then
+            log[#log + 1] = entry
+        end
+    end
+    data.log = log
     self.data = data
 end
 
@@ -57,13 +66,19 @@ function History:GetLog()
     return self.data.log
 end
 
-function History:Clear()
+-- Clears totals, averages and best zones; the session log is kept.
+function History:ClearTotals()
+    wipe(self.data.trackers)
+end
+
+-- Clears everything, including the session log.
+function History:ClearAll()
     wipe(self.data.trackers)
     wipe(self.data.log)
 end
 
--- Adds a finished session into the history and the session log.
-function History:Fold(session)
+-- Appends a finished session to the session log (kept at MAX_LOG_ENTRIES).
+function History:LogSession(session)
     if type(session) ~= "table" or type(session.trackers) ~= "table" then
         return
     end
@@ -72,6 +87,28 @@ function History:Fold(session)
     local finish = tonumber(session.lastFlush) or start
     local entry = { start = start, duration = math.max(0, finish - start), amounts = {} }
     local gainedAnything = false
+
+    for id, data in pairs(session.trackers) do
+        if type(id) == "string" and IsValidBucket(data) and data.amount > 0 then
+            entry.amounts[id] = data.amount
+            gainedAnything = true
+        end
+    end
+
+    if gainedAnything or entry.duration >= MIN_LOG_SECONDS then
+        local log = self.data.log
+        log[#log + 1] = entry
+        while #log > MAX_LOG_ENTRIES do
+            table.remove(log, 1)
+        end
+    end
+end
+
+-- Adds a finished session's amounts, time and zones to the totals.
+function History:AddTotals(session)
+    if type(session) ~= "table" or type(session.trackers) ~= "table" then
+        return
+    end
 
     for id, data in pairs(session.trackers) do
         if type(id) == "string" and IsValidBucket(data) then
@@ -92,19 +129,6 @@ function History:Fold(session)
                     end
                 end
             end
-
-            if data.amount > 0 then
-                entry.amounts[id] = data.amount
-                gainedAnything = true
-            end
-        end
-    end
-
-    if gainedAnything or entry.duration >= MIN_LOG_SECONDS then
-        local log = self.data.log
-        log[#log + 1] = entry
-        while #log > MAX_LOG_ENTRIES do
-            table.remove(log, 1)
         end
     end
 end

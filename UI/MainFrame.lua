@@ -15,10 +15,10 @@ local COLUMN_GAP = 12
 local ICON_SIZE = 14
 local REFRESH_INTERVAL = 1
 
--- Column and label widths at the reference font size; scaled with the font.
+-- Column width at the reference font size; scaled with the font.
 local BASE_FONT_SIZE = 11
-local BASE_COLUMN_WIDTH = 160
-local BASE_LABEL_WIDTH = 76
+local BASE_COLUMN_WIDTH = 170
+local LABEL_GAP = 6
 
 local TEXTURE_COLLAPSE = "Interface\\Buttons\\UI-MinusButton-Up"
 local TEXTURE_EXPAND = "Interface\\Buttons\\UI-PlusButton-Up"
@@ -50,8 +50,8 @@ UI.shownTrackers = {}
 function UI:ApplyFontTo(fontString)
     local path = Util.GetFontPath(ns.settings.font)
     local size = ns.settings.fontSize + (fontString.sizeOffset or 0)
-    fontString:SetFont(path, size, "")
-    if not fontString:GetFont() then
+    local ok = fontString:SetFont(path, size, "")
+    if ok == false or not fontString:GetFont() then
         fontString:SetFont(Util.FALLBACK_FONT, size, "")
     end
 end
@@ -283,8 +283,6 @@ function UI:Layout()
     local lineHeight = settings.fontSize + 4
     local scale = math.max(1, settings.fontSize / BASE_FONT_SIZE)
     local columnWidth = math.floor(BASE_COLUMN_WIDTH * scale + 0.5)
-    local labelWidth = math.floor(BASE_LABEL_WIDTH * scale + 0.5)
-    local valueWidth = columnWidth - labelWidth - 4
 
     local active = self.activeTrackers
     wipe(active)
@@ -369,9 +367,12 @@ function UI:Layout()
                 count = count + 1
                 local row = self:GetRow(column, count)
                 row.key = line.key
+                -- Label takes only the width it needs; the value (e.g. a
+                -- long zone name) gets the rest of the column.
                 row.label:SetText(line.label)
+                local labelWidth = math.ceil(row.label:GetUnboundedStringWidth()) + 1
                 row.label:SetSize(labelWidth, lineHeight)
-                row.value:SetSize(valueWidth, lineHeight)
+                row.value:SetSize(math.max(1, columnWidth - labelWidth - LABEL_GAP), lineHeight)
                 row.label:ClearAllPoints()
                 row.label:SetPoint("TOPLEFT", column, "TOPLEFT", 0, -y)
                 row.value:ClearAllPoints()
@@ -498,7 +499,8 @@ function UI:RestorePosition()
     if position then
         frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", position.x, position.y)
     else
-        frame:SetPoint("CENTER", UIParent, "CENTER", 0, 200)
+        -- Anchored by the top edge so collapsing keeps the header in place.
+        frame:SetPoint("TOP", UIParent, "CENTER", 0, 250)
     end
 end
 

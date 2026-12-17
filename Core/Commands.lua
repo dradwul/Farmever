@@ -103,12 +103,18 @@ SlashCmdList.FARMEVER = function(input)
 end
 
 -- Addon compartment (the addon list button by the minimap).
-function Farmever_OnAddonCompartmentClick(_, mouseButton)
+-- Modern clients pass (addonName, menuInputData, menu) with the mouse button
+-- in menuInputData.buttonName; older ones passed (addonName, buttonName).
+function Farmever_OnAddonCompartmentClick(_, input)
     if not ns.Session.data then
         return
     end
+    local mouseButton = type(input) == "table" and input.buttonName or input
     if mouseButton == "RightButton" then
-        ns.SettingsMenu:Open(MenuOwner())
+        -- Open after the compartment menu has finished closing.
+        C_Timer.After(0, function()
+            ns.SettingsMenu:Open(MenuOwner())
+        end)
     else
         ns.UI:Toggle()
     end

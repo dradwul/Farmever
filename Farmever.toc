@@ -2,7 +2,7 @@
 ## Title: Farmever
 ## Notes: Lightweight gold and XP farming tracker with per-hour rates and best zones.
 ## Author: dradwul
-## Version: 0.1.0
+## Version: 0.1.1
 ## IconTexture: Interface\Icons\INV_Misc_Coin_01
 ## SavedVariables: FarmeverDB
 ## SavedVariablesPerCharacter: FarmeverCharDB

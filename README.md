@@ -80,7 +80,7 @@ remembers where you farm best, and stays out of the way.
   - *Off*: history keeps adding up across logins until you reset it.
   - The setting takes effect at the next login.
 - **Session log.** Up to 50 finished sessions per character are kept and can be printed with `/farmever log`.
-  The log is part of the history, so with *Reset history each session* on it only covers the current login.
+  The log is kept regardless of *Reset history each session* and is only cleared by "Reset session and history".
 
 ## Saved data
 

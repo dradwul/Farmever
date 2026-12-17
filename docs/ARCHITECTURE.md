@@ -34,8 +34,9 @@ so modules never read each other's state through globals.
 2. **`ADDON_LOADED`.** Saved variables are merged with the defaults and sanitized. Then each module's `OnInitialize`
    runs.
 3. **First `PLAYER_ENTERING_WORLD`.** Each module's `OnEnable(isReload)` runs:
-   1. `Session` starts a new session on login, or restores the stored one on `/reload`. On login it also folds the
-      previous session into history, or clears history, depending on the setting.
+   1. `Session` starts a new session on login, or restores the stored one on `/reload` (the loading time is not
+      counted). On login it logs the previous session, then either adds it to the totals or clears the totals,
+      depending on the setting.
    2. `Session` enables every tracker.
    3. `UI` builds the frame.
 4. **`PLAYER_LOGOUT`.** `Session:Flush()` stores the final active time.

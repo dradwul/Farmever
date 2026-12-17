@@ -70,15 +70,21 @@ function Session:OnEnable(isReload)
     local previous = ns.char.session
 
     if isReload and IsValidSession(previous) then
-        -- /reload: keep the running session.
+        -- /reload: keep the running session, but do not count the loading
+        -- screen as active time.
+        previous.lastFlush = time()
         self.data = previous
     else
         if not isReload then
-            -- Real login: close the previous session.
+            -- Real login: close the previous session. It is always logged;
+            -- its totals are kept only when history persists.
+            if IsValidSession(previous) then
+                ns.History:LogSession(previous)
+            end
             if ns.settings.resetHistoryEachSession then
-                ns.History:Clear()
+                ns.History:ClearTotals()
             elseif IsValidSession(previous) then
-                ns.History:Fold(previous)
+                ns.History:AddTotals(previous)
             end
         end
         self.data = NewSessionData()
@@ -110,11 +116,20 @@ end
 
 -- Adds the time since the last flush to every active tracker and to its
 -- current zone bucket. Called before anything reads or changes timing.
+-- The zone can be unknown right after login if the client had no zone text
+-- yet. Retry only while it is unknown, so no extra calls happen normally.
+local function EnsureZone(data)
+    if not data.zone then
+        data.zone = GetCurrentZoneName()
+    end
+end
+
 function Session:Flush()
     local data = self.data
     if not data then
         return
     end
+    EnsureZone(data)
     local now = time()
     local elapsed = now - data.lastFlush
     data.lastFlush = now
@@ -164,6 +179,7 @@ function Session:AddGain(id, amount)
     if not trackerData then
         return
     end
+    EnsureZone(data)
     trackerData.amount = trackerData.amount + amount
     if data.zone then
         local bucket = GetZoneBucket(trackerData, data.zone)
@@ -180,9 +196,10 @@ function Session:Reset(clearHistory)
     end
     self:Flush()
     if clearHistory then
-        ns.History:Clear()
+        ns.History:ClearAll()
     else
-        ns.History:Fold(self.data)
+        ns.History:LogSession(self.data)
+        ns.History:AddTotals(self.data)
     end
     local zone = self.data.zone
     self.data = NewSessionData()

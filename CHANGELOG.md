@@ -5,6 +5,26 @@ All notable changes to Farmever are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-17
+
+Fixes from a code review before the first in-game test.
+
+### Fixed
+
+- Collapsing no longer moves the header when the frame is still at its default position. The default position is
+  now anchored by the top edge.
+- The loading screen of a `/reload` no longer counts as farming time.
+- "Best zone" shows longer zone names in full. Labels take only the width they need, and columns are slightly wider.
+- Right-clicking the addon compartment entry opens the settings on current clients, which pass the mouse button
+  inside a table.
+- If the zone is unknown right after login, it is looked up again on the next gain or refresh.
+- Malformed session log entries in saved data are dropped instead of breaking `/farmever log`.
+
+### Changed
+
+- The session log is no longer wiped at login when "Reset history each session" is on. Every finished session is
+  logged, and only "Reset session and history" clears the log.
+
 ## [0.1.0] - 2026-12-16
 
 First release for World of Warcraft: Forever (interface 16001).
