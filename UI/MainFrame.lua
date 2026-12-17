@@ -231,7 +231,8 @@ end
 function UI:UpdateTabColors()
     for key, tab in pairs(self.tabs) do
         if key == self.currentView then
-            tab.text:SetTextColor(unpack(COLOR_TITLE))
+            local tracker = ns.Trackers:Get(key)
+            tab.text:SetTextColor(unpack(tracker and tracker.color or COLOR_TITLE))
         else
             tab.text:SetTextColor(unpack(COLOR_MUTED))
         end
@@ -246,7 +247,7 @@ function UI:GetColumn(tracker)
     column = CreateFrame("Frame", nil, self.frame)
     column.title = self:NewText(column, 0)
     column.title:SetPoint("TOPLEFT")
-    column.title:SetTextColor(unpack(COLOR_TITLE))
+    column.title:SetTextColor(unpack(tracker.color or COLOR_TITLE))
     column.title:SetText(tracker.label)
     column.rows = {}
     column.numRows = 0

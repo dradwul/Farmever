@@ -13,6 +13,7 @@ local XP = ns.Trackers:NewTracker({
     id = "xp",
     label = "XP",
     order = 20,
+    color = { 0.2, 0.8, 0.87 }, -- turquoise
     lines = {
         { key = "session", label = "Session", default = true },
         { key = "rate", label = "Per hour", default = true },

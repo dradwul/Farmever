@@ -5,6 +5,7 @@
 --   id       unique string, also the key in saved data ("gold", "xp", ...)
 --   label    column / tab title
 --   order    sort order (lower first)
+--   color    optional { r, g, b } for the column title and tab (default gold)
 --   lines    ordered list of { key = "...", label = "...", default = true|false }
 --
 -- and may override:

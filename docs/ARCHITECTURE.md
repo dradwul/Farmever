@@ -93,6 +93,7 @@ settings menu change      -> FARMEVER_SETTINGS_CHANGED -> UI:ApplySettings()
    local _, ns = ...
    local Rep = ns.Trackers:NewTracker({
        id = "rep", label = "Rep", order = 30,
+       color = { 0.4, 0.8, 0.4 }, -- optional, column title and tab colour (default gold)
        lines = {
            { key = "session", label = "Session", default = true },
            { key = "rate", label = "Per hour", default = true },

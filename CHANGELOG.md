@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Project website for GitHub Pages (`docs/index.html`), served from the `docs` folder of `main`.
+- Trackers can define a `color` for their column title and tab.
+
+### Changed
+
+- The XP column title and XP tab are turquoise instead of gold.
+- The website has a game-style design: an item tooltip lists the features, and everything fits on one screen.
 
 ## [0.1.1] - 2026-12-17
 
