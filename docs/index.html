@@ -44,7 +44,7 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
 
   /* ---------- Top ---------- */
-  .top { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; padding: 48px 0 30px; }
+  .top { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; padding: 26px 0 16px; }
   h1 {
     margin: 0;
     font: 800 3.1rem/1 var(--sans);
@@ -111,7 +111,7 @@
   .label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #4a4231, transparent); }
 
   /* ---------- Main grid ---------- */
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; padding: 10px 0 30px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; padding: 4px 0 18px; }
 
   /* Item tooltip */
   .tooltip {
@@ -156,8 +156,8 @@
   }
   .binds span { color: var(--muted); }
 
-  footer { padding: 18px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
-  footer p { margin: 4px 0; }
+  footer { padding: 10px 0 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+  footer p { margin: 2px 0; }
 
   @media (max-width: 860px) {
     .top, .grid { grid-template-columns: 1fr; }
@@ -177,7 +177,7 @@
     <div>
       <h1>Farmever</h1>
       <p class="tagline">Know what your farm is worth.</p>
-      <p class="meta">Gold and XP tracker for <b>World of Warcraft: Forever</b> &middot; v0.1.1 &middot; Interface 16001</p>
+      <p class="meta">Gold and XP tracker for <b>World of Warcraft: Forever</b> &middot; v0.2.0 &middot; Interface 16001, 16002</p>
       <div class="buttons">
         <a class="btn primary" href="https://github.com/dradwul/Farmever/archive/refs/heads/main.zip">Download ZIP</a>
         <a class="btn secondary" href="https://github.com/dradwul/Farmever">GitHub</a>
@@ -233,9 +233,11 @@
         <div class="equip">Equip: Shows <span class="xp">XP</span> gained, <span class="xp">XP</span> per hour and time to level.</div>
         <div class="equip">Equip: Remembers the zone where you farm the most gold and <span class="xp">XP</span> per hour.</div>
         <div class="equip">Equip: Keeps totals and averages across sessions, or starts over at every login. Your choice.</div>
+        <div class="equip">Use: Lists what you looted, and whether to vendor it or sell it on the auction house.*</div>
         <div class="equip">Use: Collapse the frame to a single line, or show Gold and <span class="xp">XP</span> side by side.</div>
         <div class="gap"></div>
         <div class="grey"><span class="xp">XP</span> hides itself at level 60.</div>
+        <div class="grey">* Auction prices need the Auctionator addon.</div>
         <div class="grey">Sends no messages. Automates nothing. Reads only your own character.</div>
         <div class="flavor">"Every copper counts. Every hour too."</div>
       </div>
@@ -257,6 +259,7 @@
         <kbd>&minus; / +</kbd><span>Collapse or expand</span>
         <kbd>Right-click</kbd><span>Settings: font, opacity, visible lines</span>
         <kbd>&#8635;</kbd><span>New session &middot; right-click to reset everything</span>
+        <kbd>/fmv loot</kbd><span>Session loot list, also the bag icon</span>
         <kbd>/fmv</kbd><span>Show or hide &middot; <code>/fmv help</code> for all commands</span>
       </div>
     </section>

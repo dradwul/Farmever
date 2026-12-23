@@ -1,8 +1,8 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Farmever
-## Notes: Lightweight gold and XP farming tracker with per-hour rates and best zones.
+## Notes: Lightweight gold and XP farming tracker with per-hour rates, best zones and a session loot list.
 ## Author: dradwul
-## Version: 0.1.1
+## Version: 0.2.0
 ## IconTexture: Interface\Icons\INV_Misc_Coin_01
 ## SavedVariables: FarmeverDB
 ## SavedVariablesPerCharacter: FarmeverCharDB
@@ -13,6 +13,7 @@ Core\Init.lua
 Core\Util.lua
 Core\History.lua
 Core\Session.lua
+Core\Loot.lua
 
 # Trackers
 Trackers\Registry.lua
@@ -21,6 +22,7 @@ Trackers\XP.lua
 
 # UI
 UI\MainFrame.lua
+UI\LootWindow.lua
 UI\SettingsMenu.lua
 
 # Commands (loaded last; uses every module above)

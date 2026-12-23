@@ -5,7 +5,7 @@ Enable Lua error display first: `/console scriptErrors 1`.
 
 ## Load
 
-- [ ] The addon shows in the AddOns list and is not flagged as out of date (interface 16001).
+- [ ] The addon shows in the AddOns list and is not flagged as out of date (interface 16001 or 16002).
 - [ ] There are no Lua errors at login or after `/reload`.
 - [ ] The header icons (reset, gear, collapse) render as icons, not as green squares.
 
@@ -43,6 +43,16 @@ Enable Lua error display first: `/console scriptErrors 1`.
 - [ ] Left-clicking reset starts a new session, and *Total* still includes the old one.
 - [ ] Right-click reset, then *Reset session and history*: everything goes back to zero.
 - [ ] `/farmever log` lists finished sessions.
+
+## Loot list
+
+- [ ] The bag icon and `/fmv loot` open and close the list, and it follows the main frame.
+- [ ] Gathering herbs or ore and looting mobs adds the right item and count, also for stacks larger than one.
+- [ ] Other players' loot, mail, purchases and quest rewards are not counted.
+- [ ] The vendor value matches the item tooltip.
+- [ ] Without Auctionator the AH column shows `-`. With it, prices appear after an auction house scan.
+- [ ] Hovering a row shows the item tooltip and the age of the price. More than 10 items can be scrolled.
+- [ ] `/reload` keeps the list, and a new session clears it.
 
 ## Settings menu
 

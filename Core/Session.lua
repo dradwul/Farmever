@@ -206,6 +206,7 @@ function Session:Reset(clearHistory)
     self.data.zone = zone
     ns.char.session = self.data
     self:EnsureTrackerData()
+    ns:SendMessage("FARMEVER_SESSION_RESET")
     ns:SendMessage("FARMEVER_DATA_UPDATED")
 end
 

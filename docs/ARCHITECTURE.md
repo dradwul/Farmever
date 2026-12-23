@@ -8,7 +8,7 @@ so modules never read each other's state through globals.
 | Item | Value |
 | --- | --- |
 | Client | World of Warcraft: Forever (modern Mainline UI and API, game type "Camelot") |
-| TOC interface | `16001` (patch 1.60.x). Check in game with `/dump select(4, GetBuildInfo())` |
+| TOC interface | `16001, 16002` (patch 1.60.x). Check in game with `/dump select(4, GetBuildInfo())` |
 | Max level | 60 |
 | Restrictions | Midnight-style addon limits: restricted "secret" values in combat, no combat log for addons |
 
@@ -21,10 +21,12 @@ so modules never read each other's state through globals.
 | `Core/Util.lua` | Formatting, safe math (`Rate`, `Clamp`), secret-value guard, font list |
 | `Core/History.lua` | Over-time totals, per-zone totals, best zone, session log |
 | `Core/Session.lua` | Running session, active-time accounting, zone changes, resets, stats for the UI |
+| `Core/Loot.lua` | Session loot counts (`CHAT_MSG_LOOT`), vendor prices, Auctionator prices |
 | `Trackers/Registry.lua` | Tracker registry and shared tracker behaviour (`TrackerMixin`) |
 | `Trackers/Gold.lua` | Gold tracker (`PLAYER_MONEY`) |
 | `Trackers/XP.lua` | XP tracker (`PLAYER_XP_UPDATE`, `PLAYER_LEVEL_UP`) |
 | `UI/MainFrame.lua` | Frame, header, tabs, columns, layout and refresh |
+| `UI/LootWindow.lua` | Loot list attached to the main frame, refreshed only on changes |
 | `UI/SettingsMenu.lua` | Settings dropdown built with `MenuUtil` |
 | `Core/Commands.lua` | Slash commands and addon compartment function (loaded last) |
 
@@ -48,6 +50,8 @@ game event -> ns event dispatcher -> tracker -> ns.Session:AddGain(id, amount)
                                                  -> FARMEVER_DATA_UPDATED -> UI:Refresh()
 tracker on/off            -> FARMEVER_TRACKERS_CHANGED -> UI:Layout()
 settings menu change      -> FARMEVER_SETTINGS_CHANGED -> UI:ApplySettings()
+own loot message          -> FARMEVER_LOOT_UPDATED -> LootWindow:Refresh()
+manual reset              -> FARMEVER_SESSION_RESET -> LootWindow:Refresh()
 1 s ticker (frame visible) -> UI:Refresh()
 ```
 
@@ -70,6 +74,8 @@ settings menu change      -> FARMEVER_SETTINGS_CHANGED -> UI:ApplySettings()
   },
 }
 ```
+
+The session also holds `loot = { [itemID] = { count = n } }`. Names and prices are looked up, not saved.
 
 `FarmeverCharDB.history`:
 

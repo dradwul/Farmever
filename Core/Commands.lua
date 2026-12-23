@@ -22,6 +22,7 @@ local function PrintHelp()
     ns:Print("  (no argument) - show or hide the frame")
     ns:Print("  show | hide - show or hide the frame")
     ns:Print("  config - open the settings menu")
+    ns:Print("  loot - show or hide the session loot list")
     ns:Print("  reset - start a new session")
     ns:Print("  resetall - clear session and history")
     ns:Print("  lock | unlock - lock or unlock the frame position")
@@ -56,6 +57,7 @@ local commands = {
     show = function() ns.UI:SetShown(true) end,
     hide = function() ns.UI:SetShown(false) end,
     config = function() ns.SettingsMenu:Open(MenuOwner()) end,
+    loot = function() ns.LootWindow:Toggle() end,
     reset = function()
         ns.Session:Reset(false)
         ns:Print("New session started.")

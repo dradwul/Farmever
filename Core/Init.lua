@@ -83,6 +83,8 @@ end)
 --   FARMEVER_DATA_UPDATED      tracked values changed
 --   FARMEVER_TRACKERS_CHANGED  a tracker became active or inactive
 --   FARMEVER_SETTINGS_CHANGED  a visual setting changed
+--   FARMEVER_LOOT_UPDATED      loot counts or item info changed
+--   FARMEVER_SESSION_RESET     a new session replaced the old one by hand
 -- ---------------------------------------------------------------------------
 
 local messageHandlers = {}
@@ -127,6 +129,7 @@ ns.defaults = {
             shown = true,
             collapsed = false,
             locked = false,
+            lootShown = false,
             view = "all",               -- tracker id or "all"
             font = "Friz Quadrata TT",
             fontSize = 11,

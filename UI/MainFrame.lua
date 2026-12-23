@@ -24,6 +24,7 @@ local TEXTURE_COLLAPSE = "Interface\\Buttons\\UI-MinusButton-Up"
 local TEXTURE_EXPAND = "Interface\\Buttons\\UI-PlusButton-Up"
 local TEXTURE_SETTINGS = "Interface\\Buttons\\UI-OptionsButton"
 local TEXTURE_RESET = "Interface\\Buttons\\UI-RefreshButton"
+local TEXTURE_LOOT = "Interface\\Buttons\\Button-Backpack-Up"
 local TEXTURE_HIGHLIGHT = "Interface\\Buttons\\UI-Common-MouseHilight"
 
 local BACKDROP = {
@@ -188,6 +189,13 @@ function UI:Create()
             ns.Session:Reset(false)
             ns:Print("New session started.")
         end
+    end)
+
+    local loot = CreateIconButton(header, TEXTURE_LOOT, "Loot",
+        "Items looted this session and what they are worth.")
+    loot:SetPoint("RIGHT", reset, "LEFT", -3, 0)
+    loot:SetScript("OnClick", function()
+        ns.LootWindow:Toggle()
     end)
 
     local separator = frame:CreateTexture(nil, "ARTWORK")
@@ -489,6 +497,7 @@ function UI:SavePosition()
         ns.settings.position = { x = left, y = top }
     end
     self:RestorePosition()
+    ns.LootWindow:Anchor()
 end
 
 -- Anchored by the top-left corner so collapsing and switching views keep

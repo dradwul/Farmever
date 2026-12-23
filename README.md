@@ -13,6 +13,9 @@ remembers where you farm best, and stays out of the way.
 - **Session values:** gold earned, net gold change, gold per hour, XP gained, XP per hour, time to level.
 - **Over-time values:** totals and average per hour across logged time.
 - **Best zone:** the zone with the best gold/hour and the best XP/hour.
+- **Session loot list** (bag icon or `/fmv loot`). It shows what you looted, how many, the vendor value and an estimated
+  auction house value, and tells you which one pays more. Auction prices need the
+  [Auctionator](https://www.curseforge.com/wow/addons/auctionator) addon.
 - **Reset button** in the header. Left-click starts a new session, right-click offers "Reset session and history".
 - **Compact settings dropdown** (gear icon or right-click the header). It holds the font, font size, visible lines,
   background opacity, "Reset history each session", position lock and the version.
@@ -21,7 +24,7 @@ remembers where you farm best, and stays out of the way.
 
 ## Requirements
 
-- World of Warcraft: Forever client, interface `16001` (patch 1.60.x).
+- World of Warcraft: Forever client, interface `16001` or `16002` (patch 1.60.x).
 
 ## Installation
 
@@ -57,6 +60,7 @@ remembers where you farm best, and stays out of the way.
 | *(nothing)* | Show or hide the frame |
 | `show`, `hide` | Show or hide the frame |
 | `config` | Open the settings menu |
+| `loot` | Show or hide the session loot list |
 | `reset` | Start a new session (the old one goes into history) |
 | `resetall` | Clear the session and all history for this character |
 | `lock`, `unlock` | Lock or unlock the frame position |
@@ -79,6 +83,10 @@ remembers where you farm best, and stays out of the way.
     the login still add up.
   - *Off*: history keeps adding up across logins until you reset it.
   - The setting takes effect at the next login.
+- **Loot list.** Counts your own loot messages and starts over with each session. Quest rewards, mail and purchases are
+  not counted. The auction value is the last price Auctionator saw, minus an assumed 5% cut and without the deposit, so
+  treat it as an estimate. Loot value is never added to *Gold per hour*, because the money is counted when you sell.
+  The game may hide loot messages from addons inside instances.
 - **Session log.** Up to 50 finished sessions per character are kept and can be printed with `/farmever log`.
   The log is kept regardless of *Reset history each session* and is only cleared by "Reset session and history".
 

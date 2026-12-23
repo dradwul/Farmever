@@ -5,15 +5,19 @@ All notable changes to Farmever are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
 ### Added
 
+- Session loot list (bag icon or `/fmv loot`): items looted, quantity, vendor value, estimated auction house value and
+  which one pays more. It starts over with each session and survives `/reload`.
+- Auction prices from Auctionator when it is installed, after an assumed 5% cut. The tooltip shows the age of the price.
 - Project website for GitHub Pages (`docs/index.html`), served from the `docs` folder of `main`.
 - Trackers can define a `color` for their column title and tab.
 
 ### Changed
 
+- The TOC also lists interface 16002, for patch 1.60.2.
 - The XP column title and XP tab are turquoise instead of gold.
 - The website has a game-style design: an item tooltip lists the features, and everything fits on one screen. It
   uses a clean system font and flat, modern buttons.
